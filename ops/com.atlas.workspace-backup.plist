@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.atlas.workspace-backup</string>
+
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/zsh</string>
+		<string>/Users/atlas/atlas-core/workspace/scripts/backup_workspace.sh</string>
+	</array>
+
+	<key>WorkingDirectory</key>
+	<string>/Users/atlas/atlas-core/workspace</string>
+
+	<!-- Once per day at 03:15 local time -->
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>3</integer>
+		<key>Minute</key>
+		<integer>15</integer>
+	</dict>
+
+	<key>RunAtLoad</key>
+	<false/>
+
+	<key>StandardOutPath</key>
+	<string>/Users/atlas/atlas-core/atlas-backups/logs/launchd-workspace-backup.stdout.log</string>
+
+	<key>StandardErrorPath</key>
+	<string>/Users/atlas/atlas-core/atlas-backups/logs/launchd-workspace-backup.stderr.log</string>
+
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+	</dict>
+</dict>
+</plist>

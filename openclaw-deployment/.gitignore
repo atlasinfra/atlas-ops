@@ -1,0 +1,37 @@
+# Local secrets and environment
+credentials/
+inbox/
+inbox_processed/
+triage/
+decisions/
+review_queue/
+review_approved/
+review_rejected/
+configs/openclaw.env
+.env
+.env.*
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editor / tooling
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Optional local scratch (if created under repo)
+*.local
+
+# Pipeline / launchd logs (local only)
+logs/

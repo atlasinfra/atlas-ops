@@ -1,0 +1,42 @@
+---
+description: Route review-queue / surfaced-email questions to Vesper tools (read-only)
+globs:
+  - "**/openclaw-deployment/**"
+---
+
+# Vesper review queue (read-only)
+
+When the **user’s latest message** is about **surfaced email / review queue** (not general chit-chat), **ground the reply in local data** before improvising.
+
+## Trigger examples (non-exhaustive)
+
+Phrases like: review queue, in review, what emails came in, what’s in the queue, gmail, inbox (with a question), anything about …, what needs attention, anything urgent, what’s waiting, pending review, summarize the queue, latest review item.
+
+If unsure, prefer running the tool once; if it returns no match, answer normally.
+
+## Required action
+
+1. `cd` to the deployment repo:  
+   `/Users/atlas/atlas-core/workspace/openclaw-deployment`
+
+2. Run Python **importing `vesper_agent_tools`** (same directory as the scripts):
+
+```python
+from vesper_agent_tools import maybe_answer_review_queue
+reply = maybe_answer_review_queue("""<paste the user’s message verbatim>""")
+```
+
+3. If `reply` is **`None`**: answer without claiming review-queue contents.
+
+4. If `reply` is a **string**: use it as the **factual basis** for your answer. Keep **Vesper** tone: concise, calm, professional, executive-assistant style. **Do not invent** threads, subjects, or counts not present in `reply`.
+
+5. Optional debug: `DEBUG_VESPER_REVIEW=1` in the environment logs routing to stderr.
+
+## Hard limits
+
+- **Read-only.** Do not approve/reject review items, send mail, or mutate Gmail from this path unless the user explicitly asks for a separate governed action.
+- Do not treat this as permission to change `review_queue/` files from chat.
+
+## Reference
+
+See `openclaw-deployment/docs/vesper-agent-integration.md`.
